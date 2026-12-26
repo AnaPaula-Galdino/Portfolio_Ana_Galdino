@@ -10,6 +10,7 @@ Site pessoal sobre automação, IA aplicada e dados.
 * Modo claro e modo escuro
 * Resultados de automação no faturamento
 * Simulação interativa de uma solução multiagente, com orquestrador, especialistas, auditoria e decisão humana. Os dados são fictícios, as respostas são roteirizadas e nenhum modelo de IA é chamado
+* Ferramentas em bolas que se mexem, com clique e arraste
 * Trajetória, projetos, competências, formação e contatos
 
 ## Como foi feito
@@ -20,7 +21,7 @@ HTML, CSS e JavaScript puros, sem framework e sem etapa de build. A animação u
 | --- | --- |
 | `index.html` | Textos e estrutura |
 | `styles.css` | Visual |
-| `app.js` | Papéis da abertura e simulação dos agentes |
+| `app.js` | Tema, papéis da abertura, ferramentas e simulação dos agentes |
 | `fonts/` | Figtree, com sua licença |
 | `capa.png` | Imagem que aparece ao compartilhar o link |
 
