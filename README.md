@@ -1,38 +1,26 @@
-# 🌐 Portfólio — Ana Paula Galdino
+# Portfólio de Ana Paula Galdino
 
-Meu portfólio pessoal: um site **moderno, responsivo e interativo** que reúne minha história,
-skills, certificações e projetos em um só lugar.
+Site pessoal sobre automação, IA aplicada e dados.
 
-## 🔗 Acesse ao vivo
+**Acesse:** https://anapaula-galdino.github.io/Portfolio_Ana_Galdino/
 
-### 👉 **[anapaula-galdino.github.io/Portfolio_Ana_Galdino](https://anapaula-galdino.github.io/Portfolio_Ana_Galdino/)**
+## O que tem no site
 
-## ✨ O que você encontra
+* Abertura com uma grade de papéis que se bagunça e se organiza sozinha
+* Resultados de automação no faturamento
+* Simulação interativa de uma solução multiagente, com orquestrador, especialistas, auditoria e decisão humana. Os dados são fictícios, as respostas são roteirizadas e nenhum modelo de IA é chamado
+* Trajetória, projetos, competências, formação e contatos
 
-- **Minha história** — da operação à liderança de faturamento, com foco em dados e tecnologia
-- **Skills** em dados, IA, automação, cloud e linguagens (Python, SQL, Java, JavaScript, C++)
-- **Certificações em carrossel** — Google Cloud, Microsoft Azure, Build with AI (Google), Santander+Google, Senac, Alura
-- **Projetos** com links para o código no GitHub e demo ao vivo
-- **Contatos** diretos (LinkedIn, e-mail, WhatsApp)
+## Como foi feito
 
-## 🛠️ Como foi construído
+HTML, CSS e JavaScript puros, sem framework e sem etapa de build. A animação usa Canvas, o fluxo dos agentes usa SVG e as fontes ficam no próprio repositório. O site se adapta ao celular e respeita a preferência por menos movimento.
 
-HTML5, CSS3 (grid, flexbox e animações) e **JavaScript puro** — efeito de digitação,
-contadores animados, animações ao rolar (IntersectionObserver) e carrossel.
-Sem frameworks, sem build: 100% estático e publicado via **GitHub Pages**.
+| Arquivo | Conteúdo |
+| --- | --- |
+| `index.html` | Textos e estrutura |
+| `styles.css` | Visual |
+| `app.js` | Papéis da abertura e simulação dos agentes |
+| `fonts/` | Anybody e Instrument Sans, com suas licenças |
+| `capa.png` | Imagem que aparece ao compartilhar o link |
 
-✅ **Responsivo** — adapta-se a computador, tablet e celular.
-
-## 📁 Estrutura
-
-```
-Portfolio_Ana_Galdino/
-├── index.html      # o site completo (estrutura, estilos e scripts)
-├── foto2026.jpg    # foto de perfil
-└── README.md
-```
-
----
-
-Feito por **Ana Paula Galdino**
-[LinkedIn](https://linkedin.com/in/galdinoana/) · [GitHub](https://github.com/AnaPaula-Galdino)
+Para ver no computador, rode `python -m http.server` nesta pasta e abra http://localhost:8000.
