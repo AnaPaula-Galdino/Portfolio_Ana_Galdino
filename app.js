@@ -1,94 +1,168 @@
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Resultados: 100 papéis por gráfico, vazados na proporção eliminada */
-for (const g of document.querySelectorAll('.grade')) {
-  const some = +g.dataset.some;
-  g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i >= 100 - some ? ' class="foi"' : ''}></i>`).join('');
+/* Tema claro ou escuro: segue o sistema até a pessoa escolher */
+{
+  const raiz = document.documentElement, botao = document.getElementById('tema');
+  const sistema = matchMedia('(prefers-color-scheme: dark)');
+  const escuro = () => raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : sistema.matches;
+  const rotulo = () => {
+    const texto = escuro() ? 'Modo claro' : 'Modo escuro';
+    botao.querySelector('span').textContent = texto;
+    botao.setAttribute('aria-label', `Mudar para ${texto.toLowerCase()}`);
+    dispatchEvent(new Event('aparencia'));
+  };
+  botao.addEventListener('click', () => {
+    raiz.dataset.tema = escuro() ? 'claro' : 'escuro';
+    try { localStorage.setItem('tema', raiz.dataset.tema); } catch {}
+    rotulo();
+  });
+  sistema.addEventListener('change', rotulo);
+  rotulo();
 }
 
-/* Abertura: papéis soltos que voltam sozinhos para a grade ao redor da foto */
+/* Resultados: 100 papéis por gráfico, que somem na proporção eliminada */
 {
-  const N = 8, FOTO = { c: 2, l: 2, t: 5 };
-  const hero = document.querySelector('.hero');
-  const palco = document.getElementById('palco');
-  const tela = document.getElementById('papeis');
-  const ctx = tela.getContext('2d');
-  const cores = ['#ffc9d8', '#ffffff', '#240716'];
-  const papeis = [];
-  for (let l = 0; l < N; l++) for (let c = 0; c < N; c++) {
-    const naFoto = c >= FOTO.c && c < FOTO.c + FOTO.t && l >= FOTO.l && l < FOTO.l + FOTO.t;
-    if (!naFoto) papeis.push({ c, l, cor: cores[(c * 5 + l * 3) % 7 % 3], x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, espera: 0 });
+  const obsGrade = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('anda'); obsGrade.unobserve(e.target); }
+  }), { threshold: .6 });
+  for (const g of document.querySelectorAll('.grade')) {
+    const fica = 100 - g.dataset.some;
+    g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i >= fica ? ` class="foi" style="--d:${(100 - i) * 14}ms"` : ''}></i>`).join('');
+    if (!parado) obsGrade.observe(g);
   }
-  let larg = 0, alt = 0, cel = 0, ox = 0, oy = 0, quadro = 0, mouse = null;
-  const casa = p => [ox + (p.c + .5) * cel, oy + (p.l + .5) * cel];
+}
+
+/* Trajetória: cada degrau abre um cargo */
+{
+  const abas = [...document.querySelectorAll('.degraus button')];
+  const abrir = n => abas.forEach((b, i) => {
+    b.setAttribute('aria-selected', i === n);
+    b.tabIndex = i === n ? 0 : -1;
+    document.getElementById(`cargo${i}`).classList.toggle('aberto', i === n);
+  });
+  abas.forEach((b, i) => {
+    b.addEventListener('click', () => abrir(i));
+    b.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key];
+      if (n === undefined || !abas[n]) return;
+      e.preventDefault(); abrir(n); abas[n].focus();
+    });
+  });
+  abrir(abas.length - 1);
+}
+
+/* Abertura: cada opção de cor tem um caminho próprio para os papéis */
+{
+  const raiz = document.documentElement, hero = document.querySelector('.hero');
+  const palco = document.getElementById('palco'), foto = document.getElementById('foto');
+  const tela = document.getElementById('papeis'), ctx = tela.getContext('2d');
+  let larg = 0, alt = 0, p0 = [], cores = [], modo = '', quadro = 0, tempo = 0, antes = 0, visivel = true, mouse = null;
+  let S = {}, F = {};
+  const acaso = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+  const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+
+  const caminhos = {
+    // Esteira: os papéis entram bagunçados, passam pela Ana e saem em ordem
+    azul: {
+      montar() {
+        const w = Math.max(34, Math.min(52, larg * .036)), vao = w * 1.55, n = Math.ceil((larg + vao * 2) / vao);
+        return Array.from({ length: n * 2 }, (_, i) => ({ w, col: i >> 1, lin: i % 2, n, vao }));
+      },
+      alvo(p, i, t) {
+        const total = p.n * p.vao, x = (p.col * p.vao + t * 38) % total - p.vao;
+        const caos = 1 - suave((x - F.x + p.vao * 3) / (F.w * .5 + p.vao * 3));
+        const base = alt - p.w * 1.95 + (p.lin - .5) * p.w * 1.42;
+        return [x + (acaso(i) - .5) * p.vao * 1.3 * caos, base + (acaso(i + 50) - .5) * p.w * 1.5 * caos, (acaso(i + 90) - .5) * 2.6 * caos];
+      }
+    },
+    // Órbita: os papéis giram em dois anéis em volta da foto
+    magenta: {
+      montar: () => Array.from({ length: 42 }, (_, i) => ({ w: S.w * (i < 18 ? .062 : .05), anel: i < 18 ? 0 : 1 })),
+      alvo(p, i, t) {
+        const n = p.anel ? 24 : 18, a = (p.anel ? i - 18 : i) / n * 6.2832 + t * (p.anel ? -.09 : .13), r = S.w * (p.anel ? .458 : .368);
+        return [S.x + S.w / 2 + Math.cos(a) * r, S.y + S.h / 2 + Math.sin(a) * r, a + 1.5708];
+      }
+    },
+    // Pilhas: os papéis caem e formam um gráfico em volta da foto
+    verde: {
+      montar: () => [1, 1, 2, 2, 3, 3, 5, 6, 8, 10].flatMap((h, c) => Array.from({ length: h }, (_, l) => ({ w: S.w * .076, c, l }))),
+      alvo: p => [S.x + (p.c + .5) * S.w / 10, S.y + S.h - (p.l + .5) * S.h / 10, 0]
+    }
+  };
 
   const medir = () => {
-    const h = hero.getBoundingClientRect(), s = palco.getBoundingClientRect();
-    const d = Math.min(devicePixelRatio || 1, 2);
-    larg = h.width; alt = h.height; cel = s.width / N; ox = s.left - h.left; oy = s.top - h.top;
-    tela.width = larg * d; tela.height = alt * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const h = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    const caixa = e => { const r = e.getBoundingClientRect(); return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height }; };
+    larg = h.width; alt = h.height; S = caixa(palco); F = caixa(foto);
+    tela.width = larg * d; tela.height = alt * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const css = getComputedStyle(raiz);
+    cores = [1, 2, 3].map(n => [css.getPropertyValue(`--papel${n}`), css.getPropertyValue(`--traco${n}`)]);
+    modo = raiz.dataset.cor;
+    p0 = caminhos[modo].montar().map((p, i) => {
+      const [x, y, r] = caminhos[modo].alvo(p, i, tempo);
+      return { ...p, x, y, r, vx: 0, vy: 0, vr: 0, espera: 0 };
+    });
   };
   const desenhar = () => {
     ctx.clearRect(0, 0, larg, alt);
-    const w = cel * .72, a = cel * .86;
-    for (const p of papeis) {
-      ctx.save();
-      ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.fillStyle = p.cor; ctx.fillRect(-w / 2, -a / 2, w, a);
-      ctx.fillStyle = p.cor === '#240716' ? '#ff4a2b' : '#240716';
-      const t = Math.max(1.5, cel * .035);
-      ctx.fillRect(-w * .34, -a * .32, w * .34, t * 1.8);
-      ctx.fillRect(-w * .34, -a * .08, w * .68, t);
-      ctx.fillRect(-w * .34, a * .07, w * .68, t);
-      ctx.fillRect(-w * .34, a * .22, w * .42, t);
+    p0.forEach((p, i) => {
+      const w = p.w, a = w * (modo === 'verde' ? 1.13 : 1.22), [fundo, traco] = cores[(i * 5 + (p.col || p.c || 0)) % 7 % 3];
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = fundo; ctx.beginPath(); ctx.roundRect(-w / 2, -a / 2, w, a, w * .08); ctx.fill();
+      ctx.fillStyle = traco;
+      const t = Math.max(1.2, w * .055);
+      ctx.fillRect(-w * .32, -a * .32, w * .32, t * 1.8);
+      ctx.fillRect(-w * .32, -a * .07, w * .64, t);
+      ctx.fillRect(-w * .32, a * .08, w * .64, t);
+      ctx.fillRect(-w * .32, a * .23, w * .4, t);
       ctx.restore();
-    }
-  };
-  const alinhar = () => { for (const p of papeis) { [p.x, p.y] = casa(p); p.r = p.vx = p.vy = p.vr = p.espera = 0; } };
-  const passo = () => {
-    let vivo = false;
-    for (const p of papeis) {
-      const [hx, hy] = casa(p);
-      if (p.espera > 0) { p.espera--; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vx *= .94; p.vy *= .94; p.vr *= .96; vivo = true; continue; }
-      p.vx = (p.vx + (hx - p.x) * .022) * .84;
-      p.vy = (p.vy + (hy - p.y) * .022) * .84;
-      p.vr = (p.vr - p.r * .03) * .84;
-      if (mouse) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy) || 1, raio = cel * 2;
-        if (d < raio) { const f = (1 - d / raio) * 5; p.vx += dx / d * f; p.vy += dy / d * f; p.vr += dx / d * f * .012; }
-      }
-      p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      if (Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.vr) * 20 + Math.abs(hx - p.x) + Math.abs(hy - p.y) > .08) vivo = true;
-    }
-    desenhar();
-    quadro = vivo ? requestAnimationFrame(passo) : 0;
-  };
-  const acordar = () => { if (!quadro) quadro = requestAnimationFrame(passo); };
-  const soltar = forca => {
-    papeis.forEach((p, i) => {
-      const a = Math.random() * 6.283, f = (.4 + Math.random()) * forca * cel * .2;
-      p.vx = Math.cos(a) * f; p.vy = Math.sin(a) * f; p.vr = (Math.random() - .5) * .25;
-      p.espera = 45 + i * 1.6;
     });
-    acordar();
   };
+  const passo = agora => {
+    const dt = Math.min(.05, (agora - antes) / 1000); antes = agora; tempo += dt;
+    const q = dt * 60;
+    p0.forEach((p, i) => {
+      const [hx, hy, hr] = caminhos[modo].alvo(p, i, tempo);
+      if (p.espera > 0) { p.espera -= q; p.x += p.vx * q; p.y += p.vy * q; p.r += p.vr * q; p.vx *= .95; p.vy *= .95; return; }
+      if (modo === 'azul' && Math.abs(hx - p.x) > larg * .7) { p.x = hx; p.y = hy; p.r = hr; p.vx = p.vy = p.vr = 0; return; }
+      p.vx = (p.vx + (hx - p.x) * .03 * q) * .82; p.vy = (p.vy + (hy - p.y) * .03 * q) * .82;
+      let giro = hr - p.r; if (modo === 'magenta') giro = Math.atan2(Math.sin(giro), Math.cos(giro));
+      p.vr = (p.vr + giro * .04 * q) * .8;
+      if (mouse) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy) || 1;
+        if (d < 110) { const f = (1 - d / 110) * 6 * q; p.vx += dx / d * f; p.vy += dy / d * f; p.vr += dx / d * f * .012; }
+      }
+      p.x += p.vx * q; p.y += p.vy * q; p.r += p.vr * q;
+    });
+    desenhar();
+    quadro = visivel ? requestAnimationFrame(passo) : 0;
+  };
+  const acordar = () => { if (!quadro && !parado) { antes = performance.now(); quadro = requestAnimationFrame(passo); } };
+  const soltar = () => p0.forEach((p, i) => {
+    const a = Math.random() * 6.283, f = 4 + Math.random() * 9;
+    p.vx = Math.cos(a) * f; p.vy = Math.sin(a) * f; p.vr = (Math.random() - .5) * .2; p.espera = 40 + i * .8;
+  });
+  const refazer = () => { medir(); desenhar(); };
 
-  medir(); alinhar(); desenhar();
-  if (!parado) {
-    soltar(.7);
+  refazer();
+  addEventListener('aparencia', refazer);
+  foto.addEventListener('load', refazer);
+  const obsHero = new ResizeObserver(refazer);
+  obsHero.observe(hero);
+  const botao = document.getElementById('baguncar');
+  if (parado) botao.hidden = true;
+  else {
+    const obsVer = new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) acordar(); });
+    obsVer.observe(hero);
     hero.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       const h = hero.getBoundingClientRect();
       mouse = { x: e.clientX - h.left, y: e.clientY - h.top };
-      acordar();
     });
-    hero.addEventListener('pointerleave', () => { mouse = null; acordar(); });
+    hero.addEventListener('pointerleave', () => { mouse = null; });
+    botao.addEventListener('click', soltar);
+    soltar();
   }
-  const botao = document.getElementById('baguncar');
-  if (parado) botao.hidden = true; else botao.addEventListener('click', () => soltar(1.05));
-  const obsHero = new ResizeObserver(() => { medir(); alinhar(); desenhar(); });
-  obsHero.observe(hero);
 }
 
 /* Simulação de agentes: dados fictícios e respostas roteirizadas */

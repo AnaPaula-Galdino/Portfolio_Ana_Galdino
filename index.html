@@ -1,56 +1,68 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-cor="azul">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ana Paula Galdino | Automação, IA aplicada e dados</title>
-<meta name="claude:search" content="Portfólio de Ana Paula Galdino, especialista em automação, IA aplicada e dados. Site pessoal em vermelho e rosa com uma grade de papéis que se organiza sozinha, uma simulação interativa de agentes de IA com dados fictícios, trajetória, projetos e contatos.">
+<title>Ana Galdino | Especialista em automação e IA</title>
+<meta name="claude:search" content="Portfólio de Ana Paula Galdino, especialista em automação, IA aplicada e dados. Site pessoal colorido, em modo claro ou escuro, com papéis que se organizam sozinhos, uma simulação interativa de agentes de IA com dados fictícios, trajetória, projetos e contatos.">
 <meta name="description" content="Portfólio de Ana Paula Galdino, especialista em automação de processos, IA aplicada a negócios e dados.">
-<meta name="theme-color" content="#ff4a2b">
 <link rel="canonical" href="https://anapaula-galdino.github.io/Portfolio_Ana_Galdino/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://anapaula-galdino.github.io/Portfolio_Ana_Galdino/">
-<meta property="og:title" content="Ana Paula Galdino | Automação, IA aplicada e dados">
+<meta property="og:title" content="Ana Galdino | Especialista em automação e IA">
 <meta property="og:description" content="Automação de processos, agentes de IA e dados aplicados à operação.">
 <meta property="og:image" content="https://anapaula-galdino.github.io/Portfolio_Ana_Galdino/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>
+  // Aplica o tema salvo antes de pintar a tela
+  document.documentElement.classList.add('js');
+  try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch {}
+</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm1.600 9v11.400h3.500V9ZM5.350 3.350a2.050 2.050 0 1 0 0 4.100 2.050 2.050 0 0 0 0-4.100ZM9.300 9v11.400h3.500v-5.900c0-1.700.700-2.700 2.100-2.700s1.900 1 1.900 2.700v5.900h3.600v-6.700c0-3.200-1.600-4.900-4.200-4.900-1.600 0-2.700.700-3.400 1.800V9Z"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><path d="M1 4h22v2.200l-11 7-11-7Zm0 4.600V20h22V8.600l-11 7Z"/></symbol>
+  <symbol id="i-tema" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 2.500a8.500 8.500 0 0 1 0 17Z"/></symbol>
+</svg>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
 <header class="hero" id="topo">
   <canvas id="papeis" aria-hidden="true"></canvas>
   <nav aria-label="Principal">
-    <a class="marca" href="#topo">Ana Galdino</a>
     <div class="links">
       <a href="#agentes">Agentes</a>
       <a href="#trajetoria">Trajetória</a>
       <a href="#projetos">Projetos</a>
       <a href="#contato">Contato</a>
     </div>
+    <button class="tema" id="tema" type="button"><svg class="ico" aria-hidden="true"><use href="#i-tema"/></svg><span>Modo escuro</span></button>
   </nav>
   <div class="abre">
     <div class="fala">
-      <h1>Ana Paula Galdino automatiza o que ninguém deveria fazer à mão.</h1>
-      <p>Especialista em automação, IA aplicada e dados. Aprendi a operação por dentro, liderei times e hoje construo os agentes e fluxos que tiram o trabalho repetitivo do caminho.</p>
+      <h1>Ana Galdino</h1>
+      <p class="cargo-atual">Especialista em automação e inteligência artificial</p>
+      <p>Crio agentes de IA, fluxos e integrações para operações que ainda dependem de trabalho manual.</p>
       <div class="acoes">
         <a class="botao" href="#agentes">Ver os agentes em ação</a>
         <button class="botao vazado" id="baguncar" type="button">Bagunçar os papéis</button>
       </div>
     </div>
     <div class="palco" id="palco">
-      <img id="foto" src="foto2026.jpg" width="400" height="400" alt="Ana Paula Galdino sentada, de camisa preta, diante de uma parede de tijolos claros">
+      <img id="foto" src="foto2026.jpg" width="400" height="400" alt="Ana Galdino sentada, de camisa preta, diante de uma parede de tijolos claros">
     </div>
   </div>
 </header>
 
 <main id="conteudo">
 <section class="faixa numeros" id="resultados">
-  <h2>O que mudou no faturamento da Axenya</h2>
+  <h2>O que mudou no faturamento com automação e IA</h2>
   <div class="par">
     <figure>
       <div class="grade" data-some="80" aria-hidden="true"></div>
@@ -58,7 +70,7 @@
     </figure>
     <figure>
       <div class="grade" data-some="75" aria-hidden="true"></div>
-      <figcaption><strong>75%</strong> menos retrabalho, com um assistente de IA generativa cujo desenvolvimento liderei.</figcaption>
+      <figcaption><strong>75%</strong> menos retrabalho, com um assistente de IA generativa usado na rotina da equipe.</figcaption>
     </figure>
   </div>
 </section>
@@ -97,29 +109,63 @@
 </section>
 
 <section class="faixa trajeto" id="trajetoria">
-  <h2>De estagiária a líder, sempre dentro da operação</h2>
-  <ol>
-    <li style="--w:135;--s:1">
-      <h3>Resolution Lead</h3>
-      <p class="onde">Welhome, desde 09/2026</p>
-      <p>Conduzo a frente de IA e automação do atendimento: solução multiagente com auditoria, Fin AI, conectores e workflows no Intercom, base de conhecimento consultada por IA e dashboard de OKRs e KPIs. Também lidero o time de resolução.</p>
-    </li>
-    <li style="--w:110;--s:.82">
-      <h3>Supervisora de Faturamento I e II</h3>
-      <p class="onde">Axenya, 07/2025 a 09/2026</p>
-      <p>Liderei a automação do faturamento e o desenvolvimento de agentes de IA. Implantei padrões de governança para uso de LLMs, conduzi o comitê executivo da área e gerenciei o portfólio de projetos com Scrum.</p>
-    </li>
-    <li style="--w:88;--s:.68">
-      <h3>Analista de Faturamento Sênior</h3>
-      <p class="onde">Axenya, 10/2024 a 06/2025</p>
-      <p>Automatizei rotinas com Apps Script, macros e IA, validei grandes bases de planos de saúde e odontológicos e padronizei processos em Notion e HubSpot.</p>
-    </li>
-    <li style="--w:68;--s:.58">
-      <h3>De estagiária a Técnica de Seguros</h3>
-      <p class="onde">MarkForte Seguros, 2021 a 10/2024</p>
-      <p>Automatizei o rateio e a conferência de faturamento com SQL Server, Python e Excel e apresentei análises de sinistralidade a clientes.</p>
-    </li>
-  </ol>
+  <h2>De estagiária a especialista em automação, com IA no dia a dia</h2>
+  <div class="degraus" role="tablist" aria-label="Cargos">
+    <button type="button" role="tab" id="aba0" aria-controls="cargo0" aria-selected="false"><strong>2021</strong><span lang="en">Insurance Technician</span></button>
+    <button type="button" role="tab" id="aba1" aria-controls="cargo1" aria-selected="false"><strong>2024</strong><span lang="en">Senior Billing Analyst</span></button>
+    <button type="button" role="tab" id="aba2" aria-controls="cargo2" aria-selected="false"><strong>2025</strong><span lang="en">Billing Supervisor</span></button>
+    <button type="button" role="tab" id="aba3" aria-controls="cargo3" aria-selected="true"><strong>2026</strong><span lang="en">Resolution Lead</span></button>
+  </div>
+  <div class="cargos">
+    <div class="cargo" role="tabpanel" id="cargo0" aria-labelledby="aba0">
+      <div>
+        <h3 lang="en">Insurance Technician</h3>
+        <p class="pt">De estagiária a Técnica de Seguros</p>
+        <p class="onde">MarkForte Seguros, 2021 a 10/2024</p>
+      </div>
+      <div>
+        <p class="resumo">Comecei dentro da operação e já automatizava parte do trabalho.</p>
+        <ul><li>Automatizei o rateio e a conferência de faturamento</li><li>Apresentei indicadores de sinistralidade a clientes</li><li>Virei referência da equipe nos sistemas da área</li></ul>
+        <p class="usei"><strong>Ferramentas:</strong> SQL Server, Python, Excel</p>
+      </div>
+    </div>
+    <div class="cargo" role="tabpanel" id="cargo1" aria-labelledby="aba1">
+      <div>
+        <h3 lang="en">Senior Billing Analyst</h3>
+        <p class="pt">Analista de Faturamento Sênior</p>
+        <p class="onde">Axenya, 10/2024 a 06/2025</p>
+      </div>
+      <div>
+        <p class="resumo">A IA entrou na rotina, junto com scripts e macros, para eliminar tarefas manuais do faturamento.</p>
+        <ul><li>Automatizei rotinas operacionais com Apps Script, macros e IA</li><li>Validei grandes bases de planos de saúde e odontológicos</li><li>Padronizei processos e preparei a base para a automação da área</li></ul>
+        <p class="usei"><strong>Ferramentas:</strong> Apps Script, IA, Notion, HubSpot</p>
+      </div>
+    </div>
+    <div class="cargo" role="tabpanel" id="cargo2" aria-labelledby="aba2">
+      <div>
+        <h3 lang="en">Billing Supervisor</h3>
+        <p class="pt">Supervisora de Faturamento I e II</p>
+        <p class="onde">Axenya, 07/2025 a 09/2026</p>
+      </div>
+      <div>
+        <p class="resumo">A automação virou o centro do meu trabalho: agentes, integrações e um assistente de IA generativa em uso na operação.</p>
+        <ul><li>Automatizei rotinas críticas com Python, IA, RPA e APIs</li><li>Conduzi o desenvolvimento de agentes e do assistente de IA</li><li>Criei padrões de governança e boas práticas para uso de LLMs</li></ul>
+        <p class="usei"><strong>Ferramentas:</strong> Python, RPA, APIs, Google Cloud, Power BI, Looker Studio</p>
+      </div>
+    </div>
+    <div class="cargo aberto" role="tabpanel" id="cargo3" aria-labelledby="aba3">
+      <div>
+        <h3 lang="en">Resolution Lead</h3>
+        <p class="pt">Líder de Resolução</p>
+        <p class="onde">Welhome, desde 09/2026</p>
+      </div>
+      <div>
+        <p class="resumo">Conduzo a frente de IA e automação do atendimento, do desenho da solução ao acompanhamento dos indicadores.</p>
+        <ul><li>Arquitetei uma solução multiagente com orquestrador, subagentes e auditoria</li><li>Automatizei procedimentos com Fin AI, conectores e workflows</li><li>Estruturei a base de conhecimento consultada por um assistente de IA</li></ul>
+        <p class="usei"><strong>Ferramentas:</strong> Claude Code, Intercom, Fin AI, Obsidian</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="projetos" id="projetos">
@@ -128,68 +174,78 @@
     <article class="q1">
       <p class="cifra">93 mil</p>
       <h3>Análise da loja online Olist</h3>
-      <p>Estudo de cerca de 93 mil pedidos reais para o Tech Challenge da FIAP: vendas, logística e satisfação, com recomendações para o negócio. Python e pandas.</p>
-      <a href="https://github.com/AnaPaula-Galdino/tech-challenge-olist-analytics">Ver código da análise Olist</a>
+      <p>Cerca de 93 mil pedidos reais analisados para o Tech Challenge da FIAP: vendas, logística e satisfação, com recomendações para o negócio. Python e pandas.</p>
+      <div class="acoes"><a class="botao" href="https://github.com/AnaPaula-Galdino/tech-challenge-olist-analytics" aria-label="Ver a análise Olist no GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
     </article>
     <article class="q2">
       <p class="cifra">0,91</p>
       <h3>Previsão de churn</h3>
       <p>Modelo que aponta quais clientes tendem a parar de comprar, com ROC AUC de 0,91 e fatores que o negócio consegue interpretar. Python e scikit-learn.</p>
-      <a href="https://github.com/AnaPaula-Galdino/churn-prediction-ecommerce">Ver código do modelo</a>
+      <div class="acoes"><a class="botao" href="https://github.com/AnaPaula-Galdino/churn-prediction-ecommerce" aria-label="Ver a previsão de churn no GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
     </article>
     <article class="q3">
       <p class="cifra">SQL</p>
       <h3>Faturamento e inadimplência</h3>
-      <p>Contas a receber por idade da dívida, prazo médio de recebimento e inadimplência por segmento, um tema que vivi no dia a dia. SQL e Python.</p>
-      <a href="https://github.com/AnaPaula-Galdino/faturamento-inadimplencia-sql">Ver código da análise</a>
+      <p>Contas a receber por idade da dívida, prazo médio de recebimento e inadimplência por segmento. SQL e Python.</p>
+      <div class="acoes"><a class="botao" href="https://github.com/AnaPaula-Galdino/faturamento-inadimplencia-sql" aria-label="Ver a análise de inadimplência no GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
     </article>
     <article class="q4">
       <p class="cifra">Ao vivo</p>
       <h3>Dashboard de vendas</h3>
       <p>Painel interativo que roda no navegador, com filtros em tempo real. JavaScript e Chart.js.</p>
-      <a href="https://anapaula-galdino.github.io/dashboard-vendas-js/">Abrir o dashboard</a>
-      <a href="https://github.com/AnaPaula-Galdino/dashboard-vendas-js">Ver código do dashboard</a>
+      <div class="acoes"><a class="botao" href="https://anapaula-galdino.github.io/dashboard-vendas-js/">Abrir o dashboard</a><a class="botao vazado" href="https://github.com/AnaPaula-Galdino/dashboard-vendas-js" aria-label="Ver o dashboard no GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
     </article>
   </div>
-  <p class="mais">Também no GitHub: <a href="https://github.com/AnaPaula-Galdino/SafeCity">SafeCity, app Android de segurança colaborativa</a>, <a href="https://github.com/AnaPaula-Galdino/analisador-estatistico-cpp">analisador estatístico em C++</a> e <a href="https://github.com/AnaPaula-Galdino?tab=repositories">os outros repositórios</a>.</p>
+  <div class="github">
+    <div>
+      <h3>Tem mais no meu GitHub</h3>
+      <p>Também estão lá o <a href="https://github.com/AnaPaula-Galdino/SafeCity">SafeCity</a>, app Android de segurança colaborativa, e um <a href="https://github.com/AnaPaula-Galdino/analisador-estatistico-cpp">analisador estatístico em C++</a>.</p>
+    </div>
+    <a class="botao" href="https://github.com/AnaPaula-Galdino?tab=repositories"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Ver todos os repositórios</a>
+  </div>
 </section>
 
 <section class="faixa saber" id="competencias">
-  <div>
-    <h2>Com o que eu trabalho</h2>
-    <dl>
-      <dt>IA aplicada</dt><dd>Agentes de IA, arquitetura multiagente, IA generativa, Claude Code, Codex, Gemini, Vertex AI, AI Studio, Fin AI</dd>
-      <dt>Automação</dt><dd>n8n, Make, Zapier, RPA, Python, integração via APIs, Apps Script, workflows e conectores no Intercom</dd>
-      <dt>Dados e BI</dt><dd>SQL, SQL Server, BigQuery, pandas, scikit-learn, Power BI, Looker Studio, Excel avançado</dd>
-      <dt>Cloud</dt><dd>Google Cloud, Cloud Storage, fundamentos de Microsoft Azure</dd>
-      <dt>Gestão</dt><dd>Liderança de equipes, Scrum, Kanban, OKRs e KPIs, SOW, Jira, Notion, HubSpot, SharePoint, Obsidian</dd>
-      <dt>Idiomas</dt><dd>Português nativo. Inglês intermediário, em desenvolvimento diário com aulas particulares</dd>
-    </dl>
+  <h2>Com o que eu trabalho</h2>
+  <div class="caixas">
+    <div class="caixa ia"><h3>IA aplicada</h3><ul><li>Agentes de IA</li><li>Arquitetura multiagente</li><li>IA generativa</li><li>Claude Code</li><li>Codex</li><li>Gemini</li><li>Vertex AI</li><li>AI Studio</li><li>Fin AI</li></ul></div>
+    <div class="caixa auto"><h3>Automação</h3><ul><li>n8n</li><li>Make</li><li>Zapier</li><li>RPA</li><li>Python</li><li>APIs</li><li>Apps Script</li><li>Workflows</li><li>Conectores Intercom</li></ul></div>
+    <div class="caixa "><h3>Dados e BI</h3><ul><li>SQL</li><li>SQL Server</li><li>BigQuery</li><li>pandas</li><li>scikit-learn</li><li>Power BI</li><li>Looker Studio</li><li>Excel avançado</li></ul></div>
+    <div class="caixa "><h3>Cloud</h3><ul><li>Google Cloud</li><li>Cloud Storage</li><li>Fundamentos de Azure</li></ul></div>
+    <div class="caixa "><h3>Gestão</h3><ul><li>Scrum</li><li>Kanban</li><li>OKRs e KPIs</li><li>SOW</li><li>Jira</li><li>Notion</li><li>HubSpot</li><li>SharePoint</li><li>Obsidian</li><li>Liderança</li></ul></div>
   </div>
-  <div>
-    <h2>Onde aprendi</h2>
-    <ul>
-      <li><strong>Pós Tech em Data Analytics</strong>FIAP, 03/2026 a 03/2027, em andamento</li>
-      <li><strong>Análise e Desenvolvimento de Sistemas</strong>Centro Universitário Eniac, concluído em 2025</li>
-      <li><strong>Google Cloud Computing Foundations</strong>Certificação Google Cloud, credencial 8589545</li>
-      <li><strong>Build with AI 2026</strong>Google Developer Program</li>
-      <li><strong>Curso de Microsoft Azure</strong>TFTEC Cloud</li>
-      <li><strong>Inteligência Artificial e Produtividade</strong>Santander Open Academy e Google</li>
-      <li><strong>Inteligência Artificial aplicada a redes</strong>Senac, 2025</li>
-    </ul>
-  </div>
+  <p class="idiomas"><strong>Idiomas:</strong> português nativo e inglês intermediário, em desenvolvimento diário com aulas particulares.</p>
+  <h2>Onde aprendi</h2>
+  <ul class="cursos">
+    <li><span>Pós Tech</span><strong>Data Analytics</strong><small>FIAP, 03/2026 a 03/2027, em andamento</small></li>
+    <li><span>Graduação</span><strong>Análise e Desenvolvimento de Sistemas</strong><small>Centro Universitário Eniac, 2025</small></li>
+    <li><span>Certificação</span><strong>Google Cloud Computing Foundations</strong><small>Google Cloud, credencial 8589545</small></li>
+    <li><span>Programa</span><strong>Build with AI 2026</strong><small>Google Developer Program</small></li>
+    <li><span>Curso</span><strong>Microsoft Azure</strong><small>TFTEC Cloud</small></li>
+    <li><span>Curso</span><strong>Inteligência Artificial e Produtividade</strong><small>Santander Open Academy e Google</small></li>
+    <li><span>Curso</span><strong>Inteligência Artificial aplicada a redes</strong><small>Senac, 2025</small></li>
+  </ul>
 </section>
 </main>
 
-<footer class="faixa contato" id="contato">
+<section class="faixa contato" id="contato">
   <h2>Tem um processo que ainda depende de copiar e colar? Me conta.</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/galdinoana/">LinkedIn</a></li>
-    <li><a href="https://github.com/AnaPaula-Galdino">GitHub</a></li>
-    <li><a href="https://wa.me/5511980509050">WhatsApp</a></li>
-    <li><a href="mailto:ana.galdiino@outlook.com">ana.galdiino@outlook.com</a></li>
-  </ul>
-  <p>Ana Paula Galdino, Guarulhos, SP</p>
+  <div class="canais">
+    <a href="https://wa.me/5511980509050"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><strong>WhatsApp</strong><span>Mandar mensagem</span></a>
+    <a href="mailto:ana.galdiino@outlook.com"><svg class="ico" aria-hidden="true"><use href="#i-email"/></svg><strong>Email</strong><span>ana.galdiino@outlook.com</span></a>
+    <a href="https://www.linkedin.com/in/galdinoana/"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg><strong>LinkedIn</strong><span>Ver perfil</span></a>
+    <a href="https://github.com/AnaPaula-Galdino"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><strong>GitHub</strong><span>Ver código</span></a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026. Todos os direitos reservados.</p>
+  <div class="links">
+    <a href="#agentes">Agentes</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#topo">Voltar ao topo</a>
+  </div>
 </footer>
 <script src="app.js"></script>
 </body>
